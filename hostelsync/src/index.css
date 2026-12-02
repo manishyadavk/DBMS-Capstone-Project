@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * HostelSync design tokens
+ * Neutral canvas, white surfaces, one brand colour (deep teal) and
+ * semantic colours used only for status.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Neutrals */
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f3f5;
+  --color-muted: #e9ecef;
+  --color-line: #e4e7eb;
+  --color-line-strong: #d3d8de;
+  --color-ink: #14171c;
+  --color-ink-2: #3c434d;
+  --color-ink-3: #69717d;
+  --color-ink-4: #98a0ab;
+
+  /* Brand */
+  --color-brand-50: #ecf7f5;
+  --color-brand-100: #d2ede8;
+  --color-brand-200: #a6dbd1;
+  --color-brand-500: #138a7c;
+  --color-brand-600: #0e7468;
+  --color-brand-700: #0b5e55;
+  --color-brand-900: #0a2e2a;
+
+  /* Semantic */
+  --color-success-50: #ecfdf3;
+  --color-success-600: #15803d;
+  --color-success-700: #166534;
+  --color-warning-50: #fffaeb;
+  --color-warning-600: #b45309;
+  --color-warning-700: #92400e;
+  --color-danger-50: #fef3f2;
+  --color-danger-600: #d92d20;
+  --color-danger-700: #b42318;
+  --color-info-50: #eff6ff;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-lg: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.06);
+
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    letter-spacing: -0.012em;
+  }
+  /* Let grid/flex children shrink instead of overflowing small screens */
+  .grid > * {
+    min-width: 0;
+  }
+  ::selection {
+    @apply bg-brand-100;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-subtle) 0px, var(--color-muted) 80px, var(--color-subtle) 160px);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-md;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
